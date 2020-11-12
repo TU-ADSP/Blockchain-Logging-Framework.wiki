@@ -1,11 +1,12 @@
 ### Valid until 26.11.2020
 
 ### Project Owner:
-Hendrik Bockrath (hb237)
+* Hendrik Bockrath (hb237)
 
 ### Scrum Master:
-Mykola Digtiar (Neckster)
+* Mykola Digtiar (Neckster)
 
 ### More people:
-Tom Knoche (Knostpe)
-Daniil Romanchenko (6696)
+* Tom Knoche (Knostpe)
+* Daniil Romanchenko (6696)
+* 
