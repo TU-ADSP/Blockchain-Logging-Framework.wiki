@@ -4,6 +4,7 @@ Project Owner:
 Hendrik Bockrath (hb237)
 
 Scrum Master:
-Mykola Digtiar
+Mykola Digtiar (Neckster)
 
 More people:
+Tom Knoche (Knostpe)
