@@ -1,4 +1,4 @@
-Until 26.11.2020
+Valid until 26.11.2020
 
 Project Owner:
 Hendrik Bockrath
