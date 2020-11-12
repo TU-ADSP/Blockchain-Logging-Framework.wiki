@@ -1,8 +1,9 @@
 Valid until 26.11.2020
 
 Project Owner:
-Hendrik Bockrath
+Hendrik Bockrath (hb237)
 
 Scrum Master:
 Mykola Digtiar
 
+More people:
