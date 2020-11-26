@@ -1,0 +1,1 @@
+Name branches in the following way: #{issue_number}-{you_branch_name} and commits #{issue_number}-{your_commit_msg}
