@@ -1,4 +1,4 @@
-### Valid until 26.11.2020
+### Valid until Christmas
 
 ### Project Owner:
 * Hendrik Bockrath (hb237)
@@ -10,3 +10,4 @@
 * Tom Knoche (Knostpe)
 * Daniil Romanchenko (6696)
 * Paul Beck (PaulsBecks)
+* Tobias Petrich (Rohrschacht)
