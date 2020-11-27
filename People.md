@@ -6,7 +6,7 @@
 ### Scrum Master:
 * Mykola Digtiar (Neckster)
 
-### More people:
+### Team Members:
 * Tom Knoche (Knostpe)
 * Daniil Romanchenko (6696)
 * Paul Beck (PaulsBecks)
