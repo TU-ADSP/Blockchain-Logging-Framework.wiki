@@ -18,6 +18,8 @@ Exactly as is the case with the [OpenEthereum node](https://github.com/TU-ADSP/B
 ssh -i /path/to/your/key -L 7051:localhost:7051 -p 22622 -N <username>@elf-testenv.rohrschacht.de
 ```
 
+The certificates for connecting to the hyperledger network inside the VM are in [this git repository](https://github.com/TU-ADSP/HyperHyper/tree/master/hyperledger-test/src/main/resources).
+
 # Interact with the _asset-transfer-basic_ example chain code
 ## Set up your shell environment
 In order to interact with the example chain code, one has to set up a connection with one of the "Organization" nodes. This is done through a handful of environment variables. I wrote a shell script that sets all of these for you, so that you just have to execute one command to get to a shell environment that is suited to interact with the chain code. In order to set up the environment for communication with the node of organization "Org1" you have to execute the following:
