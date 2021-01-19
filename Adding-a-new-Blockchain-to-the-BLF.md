@@ -8,6 +8,7 @@ To integrate a new blockchain into the BLF two topics need to be considered: ext
 
 To extract information the following components need to be implemented:
 * BlockchainListener
+* BlockchainInstructions
 * BlockchainState
 
 ## BlockchainListener
