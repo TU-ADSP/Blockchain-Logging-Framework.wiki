@@ -10,6 +10,7 @@ To extract information the following components need to be implemented:
 * BlockchainListener
 * BlockchainInstructions
 * BlockchainState
+* BlockchainVariables
 
 ## BlockchainListener
 
@@ -90,3 +91,13 @@ public class CubesetListener extends BaseBlockchainListener {
     }
 }
 ```
+
+## BlockchainInstructions
+
+
+## BlockchainState
+The BlockchainState component is responsible for holding information about the extracted blocks, transactions and events. Instructions can write and read from the state to store or excess information. 
+
+ 
+## BlockchainVariables
+The BlockchainVariables are a set of key value pairs that specify the information that are found within the blocks, transaction and logs of the blockchain you implement. 
