@@ -19,7 +19,7 @@ Your BlockchainListener will extend the BaseBlockchainListener. The BaseBlockcha
 
 Let's look at an example. Let's suppose we want to implement logging for a new blockchain Cubeset.
 
-```
+```java
 public class CubesetListener extends BaseBlockchainListener {
 
     private final Logger logger;
