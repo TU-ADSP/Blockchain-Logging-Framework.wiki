@@ -5,7 +5,7 @@ Here you will find everything you need to know to contribute to the project:
 * [[Contribution Guidelines|Contribution Guidelines]]
 * [[Interacting with Hyperledger|]]
 * [[Interacting with the OpenEthereum node|Interacting with the OpenEthereum node]]
-* [[People Involved|People Involved]]
+* [[People Involved|People]]
 
     
 You can learn about the different components of the Blockchain Logging Framework
