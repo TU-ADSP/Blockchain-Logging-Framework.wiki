@@ -18,7 +18,7 @@ This component will be, next to the state, the main piece of your implementation
 
 Your BlockchainListener will extend the BaseBlockchainListener. The BaseBlockchainListener implements already a lot of functionality so you don't have to do it again. If you want to read more about the BaseBlockchainListener class [read here]. You can decide which methods you want to overwrite to make it work with your blockchain.
 
-Let's look at an example. Let's suppose we want to implement logging for a new blockchain Cubeset. Cubset is a regular blockchain that chains signed blocks one after another. To log information about these blocks you want to iterate over a them. In the manifest file a BlockScope is defined for this purpose.[[Read more about the block scope or manifest |The Manifest]]. 
+Let's look at an example. Let's suppose we want to implement logging for a new blockchain Cubeset. Cubset is a regular blockchain that chains signed blocks one after another. To log information about these blocks you want to iterate over a them. In the manifest file a BlockScope is defined for this purpose. [[Read more about the block scope or manifest |The Manifest]]. 
 
 One of the methods you can overwrite from the BaseBlockchainListener is the exitScope method. It will be called whenever a scope is left. You can use it for example to add a new instruction to the instruction stack. The Instruction will implemented by you too. We will take a look at instructions down below. 
 
