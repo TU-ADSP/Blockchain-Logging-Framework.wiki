@@ -54,10 +54,20 @@ public class CubesetBlockFilterInstruction extends BlockInstruction {
 
     @Override
     public void execute(final ProgramState state) {
-        // check the blockCtx
-        // loop over the blocks 
-        // write block information to the state
-        // execute this.executeNestedInstructions(hyperledgerProgramState) in every block
+        // check blockCtx
+        BigInteger endblock = extractEndblock(blockCtx);
+        BigInteger startBlock = extractEndblock(blockCtx);
+        // loop over the blocks
+        while(true){
+            Block block = getNextBlock();
+            // write block information to the state
+            state.getValueStore().setValue("block.number", block.getNumber();
+            // execute this.executeNestedInstructions(state) in every block
+            this.executeNestedInstructions(state)
+            if(isLastBlock(block, endBlock)){
+               break;
+            }
+        }
     }
 }
 ```
@@ -67,6 +77,68 @@ There are three important parts. First of all the CubesetBlockFilterInstruction 
 ## BlockchainState
 The BlockchainState component is responsible for holding information about the extracted blocks, transactions and events. Instructions can write and read from the state to store or excess information. 
 
+The CubesetProgramState needs to extend the [[ProgramState|ProgramState]]. In the ProgramState a few fundamental methods and variables are are already configured. For example the ValueStore which is needed to store information extracted from the blockchain. 
+
+In the constructor you need to call the super method with the BlockchainsVariables as a parameter. We write about the CubesetVariables down below. 
  
+```java
+public class CubesetProgramState extends ProgramState {
+    public CubesetProgramState() {
+        super(new CubesetVariables());
+    }
+    // ======= currentBlockNumber =======
+    private BigInteger currentBlockNumber;
+
+    public BigInteger getCurrentBlockNumber() {
+        return currentBlockNumber;
+    }
+
+    public void setCurrentBlockNumber(BigInteger currentBlockNumber) {
+        this.currentBlockNumber = currentBlockNumber;
+    }
+}
+```
+
 ## BlockchainVariables
 The BlockchainVariables are a set of key value pairs that specify the information that are found within the blocks, transaction and logs of the blockchain you implement. 
+
+```java
+public class CubesetVariables implements BlockchainVariables {
+
+    @Override
+    public ValueAccessor currentBlockNumberAccessor() {
+        return state -> ((CubesetProgramState) state).getCurrentBlockNumber();
+    }
+
+    @Override
+    public Map<String, String> getBlockVariableNamesAndTypes() {
+        return getVariableNamesAndType(HyperledgerBlockVariables.BLOCK_VARIABLES);
+    }
+
+    @Override
+    public Map<String, String> getTransactionVariableNamesAndTypes() {
+        return getVariableNamesAndType(HyperledgerTransactionVariables.TRANSACTION_VARIABLES);
+    }
+
+    @Override
+    public Map<String, String> getLogEntryVariableNamesAndTypes() {
+        return getVariableNamesAndType(new HashSet<>());
+    }
+
+    @Override
+    public ValueAccessor getValueAccessor(String name) {
+        return findVariable(name, Variable::getAccessor);
+    }
+
+    private static <T> T findVariable(final String name, final Function<Variable, T> mapper) {
+        return variableStream().filter(variable -> variable.hasName(name)).map(mapper).findFirst().orElse(null);
+    }
+
+    private static Stream<Variable> variableStream() {
+        return Stream.concat(
+            HyperledgerBlockVariables.BLOCK_VARIABLES.stream(),
+            HyperledgerTransactionVariables.TRANSACTION_VARIABLES.stream()
+        );
+    }
+}
+```
