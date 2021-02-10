@@ -1,4 +1,4 @@
-# The Manifest
+# The BcQL Manifest
 
 The central piece of your interaction with the Blockchain Logging Framework is the manifest. In the manifest, you describe the type of information you'd like to extract from a blockchain and where to extract it from. You'll also control BLFs behaviour through the options set in this file. Let's have a look at all the possible statements you can use in the manifest step by step.
 
@@ -70,19 +70,99 @@ SET EMISSION MODE "safe batching"
 SET EMISSION MODE "streaming"
 ```
 
-## SET CONNECTION
+### Connecting to the blockchain
 
-## SET EMISSION MODE
+After all the settings have been set (or not), it is finally time to set up the connection to the blockchain network. This can vary wildly between blockchain types. Let's start with Ethereum.
 
-## SET EXCEPTION HANDLING
+#### Connecting to Ethereum
 
-## BlOCKS
+Since Ethereum is a public blockchain, connecting to the network is fairly easy. All you need is a running node in the Ethereum network, to which you have access either through its websocket port or through an ipc socket. You can then set up the connection using either:
 
-## LOG ENTRIES
+```
+SET CONNECTION "ws://localhost:8546/"
+```
+or
+```
+SET IPC CONNECTION "/path/to/geth.ipc"
+```
 
-## EMIT XES EVENT
+#### Connecting to Hyperledger
 
-## EMIT CSV ROW
+Hyperledger is a private blockchain that supports more abstractions than Ethereum, like channels for example. As a consequence, setting up the connection is a bit more complicated. Let's have a look at a connection statement for Hyperledger and go through its parts one by one.
 
-## EMIT LOG LINE
+```
+SET CONNECTION {
+   "hyperledger/connection-org1.yaml",
+   "hyperledger/server.key",
+   "hyperledger/server.crt",
+   "Org1MSP",
+   "mychannel"
+}
+```
+
+The first given parameter is `"hyperledger/connection-org1.yaml"`. It is the path to a file containing the connection profile describing the network. It can be either in Yaml or JSON format. The second and third parameters are also paths to the key and public certificate of the node that the BLF should connect to. The fourth parameter `"Org1MSP"` is the name of the MSP (Membership Service Provider) that provided the server certificate and key. Lastly, parameter `"mychannel"` is used to control which channel the BLF should connect to.
+
+### So far, so connected
+
+After this step, your manifest should look a little bit like one of these:
+
+```
+SET BLOCKCHAIN "Ethereum"
+
+SET OUTPUT FOLDER "./test_output"
+SET CONNECTION "ws://localhost:8546/"
+```
+```
+SET BLOCKCHAIN "Hyperledger"
+
+SET OUTPUT FOLDER "./test_output"
+
+SET CONNECTION {
+   "hyperledger/connection-org1.yaml",
+   "hyperledger/server.key",
+   "hyperledger/server.crt",
+   "Org1MSP",
+   "mychannel"
+}
+```
+```
+SET BLOCKCHAIN "Hyperledger"
+
+SET OUTPUT FOLDER "./test_output"
+
+SET ABORT ON EXCEPTION true
+SET ERROR OUTPUT "./blf_errors"
+
+SET CONNECTION {
+   "hyperledger/connection-org1.yaml",
+   "hyperledger/server.key",
+   "hyperledger/server.crt",
+   "Org1MSP",
+   "mychannel"
+}
+```
+
+These are minimal BcQL manifests. They don't extract anything, but they contain everything that is strictly needed to run the BLF. You can verify that your manifest does not contain any syntactical or semantic errors, by running BLF in manifest verifycatin mode like this:
+
+```
+$ java -jar blf-cmd.jar verify myManifest.bcql
+```
+
+You can also already run BLF in extraction mode on this manifest, but it won't do anything except establishing a connection to the blockchain network, which can be a very useful thing to test:
+
+```
+$ java -jar blf-cmd.jar extract myManifest.bcql
+```
+
+If you don't see any errors printed on the screen or in the error.log file in the output folder, BLF was able to successfully establish a connection!
+
+### BlOCKS
+
+### LOG ENTRIES
+
+### EMIT XES EVENT
+
+### EMIT CSV ROW
+
+### EMIT LOG LINE
 
