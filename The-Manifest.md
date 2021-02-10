@@ -62,6 +62,14 @@ SET ERROR OUTPUT "./my_other_dir" "myFancyName.log"
 
 The last optional setting is the emission mode of the BLF. Normally, the BLF will output all of its extracted data at once at the very end of the currently running extraction. This emission mode is called `default batching`. It can however be a bit inconvenient to not have any partially extracted data from a run when the BLF fails before it finished, especially when `ABORT ON EXCEPTION` is set. The second emission mode therefore is `safe batching`, which will output the information that it has extracted up to this point at the end of each analyzed block. The data is still all written to one big file, like in `default batching`. The third emission mode is the `streaming` mode. This mode behaves similar to the `safe batching` mode in that it writes the currently gathered data after each block is analyzed. But instead of writing everything to one file, it will create one output file for each block.
 
+The emission mode is set with the statement:
+```
+SET EMISSION MODE "default batching"
+SET EMISSION MODE "safe batching"
+// or
+SET EMISSION MODE "streaming"
+```
+
 ## SET CONNECTION
 
 ## SET EMISSION MODE
