@@ -18,9 +18,15 @@ SET BLOCKCHAIN "Hyperledger"
 
 This statement is required at the very top of each manifest and allowed exactly once.
 
-## SET BLOCKCHAIN
+### Choosing the output folder
 
-## SET OUTPUT FOLDER
+During an extraction with the BLF, multiple files can be created. There will be ones containing your extracted data, and also ones containing a log of the errors that may be encountered during the run. These files have to go somewhere the BLF has write access to. This output folder has to be already created when the BLF is starting an extraction process, it will not be created for you! You can point the BLF to its output folder using the following statement:
+
+```
+SET OUTPUT FOLDER "./test_output"
+```
+
+Since the error log will be written to this folder, and since errors can happen very early on, this statement is required directly after the `SET BLOCKCHAIN` statement from before.
 
 ## SET CONNECTION
 
