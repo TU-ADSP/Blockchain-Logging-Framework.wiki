@@ -35,7 +35,7 @@ Here we provide an overview of all transformation operations useable in the mani
 The local path of the library in the project is ./src/main/java/blf/library. There you can find all classes relevant for transformation purposes.
 
 
-The first step before adding a new method to the Map registeredMethods is to decide if the operation relates to the ones already implemented. E.g. if the method should operate on a bcql string type, then probably the best way is to add the functionality it to the class StringOperations in the package types. If it does not, a new class (or even package) can be introduced.
+The first step before adding a new method to the Map registeredMethods is to decide if the operation relates to the ones already implemented. E.g. if the method should operate on a bcql string type, then probably the best way is to add it to the class StringOperations in the package types. If it does not, a new class (and package) can be introduced.
 
 
 In the respective class a new public static method needs to be created. This method should always have as parameters _Object[] parameters_ and _ProgramState state_. _parameters_ holds as the name implies all parameters the method needs to operate and _state_ needs to be passed for exception logging. For the return value it should to be checked how the program internally represents the BcqL types. You can refer this from the above-noted table.
