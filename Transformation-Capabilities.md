@@ -1,7 +1,7 @@
 # Transformation Capabilities
 BLF is an extract, transform and load program. While the extraction is providing access to blockchain related logging data and needs to be handled mostly blockchain specific, the transformation and load capabilities are generic for all blockchains. For effective usability of BLF a range of transformation capabilities are provided and are also easily extendable.
 
-To get good impression about the transformation capabilities BcqL provides, please check out and run the manifest file "TransformationCapabilities.bcql". It can be executed without any connection to a blockchain node.
+To get a good impression about the transformation capabilities BcqL provides, please check out and run the manifest file "TransformationCapabilities.bcql". It can be executed without any connection to a blockchain node.
 
 ## Library of methods and operators
 
