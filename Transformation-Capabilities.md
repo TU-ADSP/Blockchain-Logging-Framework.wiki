@@ -48,7 +48,7 @@ In case the method is implemented without the helper method operate, consider th
 * check if the parameters are valid (mull check / length check / type check / etc.) and if not let _state_ exception handler handle the exception
 * optional: cast all the parameters to their respective type and assign them to variables
 * perform the actual operation or callback in a try/catch block, letting the state exception handler handle the case of an exception
-* return null or an empty Object when a exception occured
+* return null or an empty Object when an exception occured
 
 
 When the method is created, you can add the callback in the Library class. The best way for it is to create a new MethodSignature when using the method addMethod. There you state the _methodName_ you can use this new method under in BcqL as well as the returnType and parameters which correspond to the BcqL types. For the latter constants are provided at the top of the file. Finally the method addMethod expects the method reference to the newly created method. 
