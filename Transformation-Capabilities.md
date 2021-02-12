@@ -25,8 +25,8 @@ Here we provide an overview of all transformation operations useable in the mani
 <tr><td>List</td><td>reduceToProduct(int[] list);</td><td>int</td><td>BigInteger</td><td>Reduces the list with the BigInteger multiply method via a stream</td></tr>
 <tr><td>List</td><td>reduceToString(string[] list);</td><td>string</td><td>String</td><td>Reduces the list with the String concat method via a stream</td></tr>
 <tr><td>Reader</td><td>readIn(string fileName);</td><td>string[]</td><td>List&lt;String&gt;</td><td>Uses the BufferedReader to import a file in the project directory</td></tr>
-<tr><td>BitMapping</td><td>readIn(string fileName);</td><td>string[]</td><td>List&lt;String&gt;</td><td>Uses the BufferedReader to import a file in the project directory</td></tr>
-<tr><td>ValueDirectory</td><td>readIn(string fileName);</td><td>string[]</td><td>List&lt;String&gt;</td><td>Uses the BufferedReader to import a file in the project directory</td></tr>
+<tr><td>BitMapping</td><td>mapBits(int value, int from, int to, int[] values);</td><td>type</td><td>T</td><td>Specific method for compression purposes in the Ethereum Generator</td></tr>
+<tr><td>ValueDirectory</td><td>mapValue(type value, type defaultTarget, type[] sourceValues, type[] targetValues);</td><td>type</td><td>T</td><td>Specific method for compression purposes in the Ethereum Generator</td></tr>
 
 
 </table>
