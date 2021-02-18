@@ -195,7 +195,7 @@ string myString = "secret content";
 
 ### Transformation operators
 
-BLF supports some basic transformations on variables. This includes things like common integer operations like adding, subtracting, string operations like splitting at a character or matching against a regex. You can of course also add and remove elements from lists. Even reducing a list of integers by summing them up or taking the product is possible. You should check out all currently supported transformations at our wiki page [Transformation Capabilities](https://github.com/TU-ADSP/Blockchain-Logging-Framework/wiki/Transformation-Capabilities)
+BLF supports some basic transformations on variables. This includes things like common integer operations like adding, subtracting, string operations like splitting at a character or matching against a regex. You can of course also add and remove elements from lists. Even reducing a list of integers by summing them up or taking the product is possible. You should check out all currently supported transformations at our wiki page [Transformation Capabilities](https://github.com/TU-ADSP/Blockchain-Logging-Framework/wiki/Transformation-Capabilities).
 
 ### Putting the block in blockchain
 
