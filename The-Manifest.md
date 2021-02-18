@@ -252,7 +252,86 @@ BLOCKS (0) (100000) {
 }
 ```
 
-### LOG ENTRIES
+### Extracting the logs
+
+This is probably the bread and butter of what you are doing. The log entry filter is used to extract logs that a smartcontract has emitted on to the blockchain. You therefore need to define the smartcontract address and the signature of the log entry that you want to extract. This is of course handled differently by different blockchains, so let's take a look at Ethereum and Hyperledger:
+
+#### Extracting logs from Ethereum
+
+For Ethereum, you specify the address of the smartcontract as an `address` type and the log entry signature just like it is defined when emitting the log in Solidity. Let's look at an example:
+
+```
+BLOCKS (...) (...) {
+    LOG ENTRIES (0x06012c8cf97BEaD5deAe237070F9587f8E7A266d) (Birth(address owner, uint256 kittyId, uint256 matronId, uint256 sireId, uint256 genes)) {
+        ...
+    }
+}
+```
+
+This log entry filter analyzes the CryptoKitties smartcontract at address `0x06012c8cf97BEaD5deAe237070F9587f8E7A266d`. If the current block contains transactions the emitted a `Birth` event that matches the given log entry signature, the contents of the scope will be executed. The values of the log will be available inside of the scope through the names of the variables that are given in the signature. For example, inside the scope of this log entry filter, accessing the variable `kittyId` will give you the ID of the CryptoKitty that was born in this event.
+
+#### Extracting logs from Hyperledger
+
+In principle, the log entry filter works the same for the Hyperledger blockchain as it does for Ethereum. The first practical difference is that in Hyperledger, smartcontracts don't have addresses but rather names that are described as simple strings. As a result, in Hyperledger mode, the log entry filter expects a string literal (or string variable) as its first argument.
+
+Furthermore, the emitting of a log is not as strictly defined in Hyperledger as it is in Ethereum. In Hyperledger smartcontracts, one simply emits a byte array that could really contain anything. As a result, the log entry filter can operate in two modes for Hyperledger. Either the payload of the event contained structured data, or it didn't.
+
+##### Extracting non-structured data from Hyperledger logs
+
+If you specify only a single variable in the signature of the log, the log entry filter will try to extract a value of this type from the log payload. For example, if you log the byte representation of a single integer in your smartcontract, you can retrieve it like this:
+
+```
+LOG ENTRIES ("contractName") (EventName(int myNumber)) {
+    // the integer will be available here when accessing myNumber
+}
+```
+
+This can be done with any simple type BLF supports, but not with lists, as you wouldn't know from a byte array where one list entry stops and the next one begins. At least not without agreeing to some convention beforehand.
+
+##### Extracting structured data from Hyperledger logs
+
+A common method of wrapping multiple values into a Hyperledger event payload is to use JSON. If you specify multiple variables in the signature, BLF will try to parse a JSON Object from the byte array payload and extract the variables from there. Let's take a look at another example:
+
+```
+LOG ENTRIES ("kitties") (Birth(string owner, int newKittenID, int matronID, int sireID, int genes)) {
+    ...
+}
+```
+
+In this example, the log entry filter will look for a JSON object in the event payload that contains the fields `owner`, `newKittenID`, `matronID`, `sireID` and `genes`. It will try to parse the JSON values according to the given types in the signature. It will only do this, if the name of the event is `Birth`. If a variable name is specified which can not be found in the JSON object, an error will be generated.
+
+##### Multiple events in one event
+
+At the time of writing, it is not possible to emit multiple log events in one Hyperledger smartcontract transaction. Some people work around this limitation by wrapping multiple events in a big JSON object which is then emitted once. This is also supported by the BLF. If the current payload that is being analyzed is a JSON object that contains a string key that corresponds to the given event name in the signature, and if the value behind that key is a nested JSON object, this nested object will be used for analysis.
+
+In this case, the event name does not have to match what is given in the signature, since the name specified in the signature will be used as the string key to the nested JSON object.
+
+Concretely, this means that the payload can look like two ways and give the exact same results:
+- Hyperledger event name has to be `Birth`
+```json
+{
+    "owner": "Max",
+    "newKittenID": 5,
+    "matronID": 2,
+    "sireID": 3,
+    "genes": 2314789241378
+}
+```
+- Hyperledger event name can be anything
+```json
+{
+    Transfer: {
+        ...
+    },
+    Birth: {
+        "owner": "Max",
+        "newKittenID": 5,
+        "matronID": 2,
+        "sireID": 3,
+        "genes": 2314789241378
+    }
+}
+```
 
 ### EMIT XES EVENT
 
