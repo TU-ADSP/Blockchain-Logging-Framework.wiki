@@ -197,7 +197,34 @@ string myString = "secret content";
 
 BLF supports some basic transformations on variables. This includes things like common integer operations like adding, subtracting, string operations like splitting at a character or matching against a regex. You can of course also add and remove elements from lists. Even reducing a list of integers by summing them up or taking the product is possible. You should check out all currently supported transformations at our wiki page [Transformation Capabilities](https://github.com/TU-ADSP/Blockchain-Logging-Framework/wiki/Transformation-Capabilities)
 
-### BlOCKS
+### Putting the block in blockchain
+
+Now that you know the basics, it is finally time to get the blocks out of the blockchain. What you need to do first is to define the range of blocks you want to analyze. This is done by defining a block scope. A block scope consists of the `BLOCKS` keyword and numbers for the start- and endblocks. It could look like this:
+
+```
+BLOCKS (500) (650) {
+    ...
+}
+```
+
+Every statement that you put inside of the block scope will be executed for every block. The range is inclusive both at the start and at the end. You can use variables in the definition of the block scope:
+
+```
+int startBlock = 500;
+int endBlock = 650;
+
+BLOCKS (startBlock) (endBlock) {
+    ...
+}
+```
+
+There are also special keywords that you can use instead of integer numbers for the start and end block. These keywords are `CURRENT`, `EARLIEST` and `CONTINUOUS`. If you put the `CONTINUOUS` keyword in place of the end block number, the BLF won't stop analyzing blocks. Using `CURRENT` in place of the startBlock will make the BLF start with the next block that is newly added to the connected blockchain. `EARLIEST` will start with the earliest (oldest) available block.
+
+```
+BLOCK (CURRENT) (CONTINUOUS) {
+    ...
+}
+```
 
 ### LOG ENTRIES
 
