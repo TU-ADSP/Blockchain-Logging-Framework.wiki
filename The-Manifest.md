@@ -226,6 +226,32 @@ BLOCK (CURRENT) (CONTINUOUS) {
 }
 ```
 
+### Filtering transactions
+
+If you are analyzing blocks that contain lots of transactions that you don't really need, you can filter out the transactions that are of interest to you by using the transaction filter. The transaction filter takes a list of senders and a list of receivers. All statements inside of its scope will only be executed on the transactions that match these lists. You can provide the `ANY` keyword in either place to specify that you are interested in all possible senders or receivers.
+
+The transaction filter has to be nested inside of a block scope!
+
+```
+BLOCKS (0) (100000) {
+    TRANSACTIONS ("Sender1", "Sender2", "Sender3") ("Recipient1", "Recipient2", "Recipient3", "Recipient4") {
+        ...
+    }
+
+    TRANSACTIONS (ANY) ("Recipient11", "Recipient12", "Recipient13", "Recipient14") {
+        ...
+    }
+
+    TRANSACTIONS () (0x1eD3d2c916cab00631cce4b08a7F880d4Badae94) {
+        // empty sender list implies 'ANY'
+    }
+
+    TRANSACTIONS (ANY) (ANY) {
+        // does not really do that much in regards of filtering
+    }
+}
+```
+
 ### LOG ENTRIES
 
 ### EMIT XES EVENT
