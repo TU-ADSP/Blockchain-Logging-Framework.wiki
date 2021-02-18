@@ -156,6 +156,47 @@ $ java -jar blf-cmd.jar extract myManifest.bcql
 
 If you don't see any errors printed on the screen or in the error.log file in the output folder, BLF was able to successfully establish a connection!
 
+### Comments
+
+At any point in the manifest, you can insert a whole-line comment to document some decision you made. Comments in BcQL manifests start with double slashes `//` at the beginning of the line. Comment lines will be entirely ignored by the BLF.
+
+### Variables and types
+
+Throughout the rest of the manifest, you will frequently encounter variable definitions. You will use them when specifying what kind of data you want to extract from the blockchain, for example. You can also use define your own variables. This comes in handy when you need a value multiple times throughout the manifest.
+
+To define a variable, you need to specify its type. The following types are recognized by the BLF:
+
+| type    | description                           |
+| ------- | ------------------------------------- |
+| address | solidity address                      |
+| bool    | standard boolean, true or false       |
+| byte    | single byte                           |
+| bytes   | array of bytes (as the solidity type) |
+| int     | integer number                        |
+| uint    | unsigned integer number               |
+| int8    | integer number with 8 bits            |
+| intN    | integeer number with N bits           |
+| uintN   | unsigned integer with N bits          |
+| string  | standard string                       |
+| int[]   | array of integers                     |
+| string[]| array of strings                      |
+| bool[]  | array of booleans (you can do it with every type) |
+
+number of bits can be:
+- 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 126, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256
+
+You can then define variables like you are probably used to from C-like languages:
+
+```
+int[] myInts = newIntArray();
+int theInt = 5;
+string myString = "secret content";
+```
+
+### Transformation operators
+
+BLF supports some basic transformations on variables. This includes things like common integer operations like adding, subtracting, string operations like splitting at a character or matching against a regex. You can of course also add and remove elements from lists. Even reducing a list of integers by summing them up or taking the product is possible. You should check out all currently supported transformations at our wiki page [Transformation Capabilities](https://github.com/TU-ADSP/Blockchain-Logging-Framework/wiki/Transformation-Capabilities)
+
 ### BlOCKS
 
 ### LOG ENTRIES
