@@ -10,7 +10,7 @@ Here you will find everything you need to know to contribute to the project:
     
 You can learn about the different components of the Blockchain Logging Framework
 * [[Adding a new Blockchain to the BLF|Adding a new Blockchain to the BLF]]
-* [[The Manifest File |The Manifest]]
+* [[The Manifest File |Manifest]]
 
 Topics that are not documented yet:
 * The listener instruction stack
