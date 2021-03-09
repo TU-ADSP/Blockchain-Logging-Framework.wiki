@@ -11,8 +11,8 @@ Here you will find everything you need to know to contribute to the project:
 You can learn about the different components of the Blockchain Logging Framework
 * [[Adding a new Blockchain to the BLF|Adding a new Blockchain to the BLF]]
 * [[The Manifest File |Manifest]]
+* [[Transformation Capabilities | Transformation Capabilities]]
 
 Topics that are not documented yet:
 * The listener instruction stack
-* The Manifest File
 * BaseBlockchainListener: its methods and when they are called
