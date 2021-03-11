@@ -1,5 +1,3 @@
-here we will explain what needs to be done to add a new blockchain to the BLF. 
-
 # Overview
 
 To integrate a new blockchain into the BLF two topics need to be considered: extraction and validation. In the following we take a look at the different components that need to be implemented to make each of them work.
@@ -11,6 +9,8 @@ To extract information the following components need to be implemented:
 * BlockchainInstructions
 * BlockchainState
 * BlockchainVariables
+
+If you like to learn from example you can checkout the implementations for Ethereum and Hyperledger or visit our [template to add new Blockchains](https://github.com/TU-ADSP/Blockchain-Logging-Framework/tree/master/src/main/java/blf/blockchains/template). You can run the template as an example with with [TemplateExample manifest](https://github.com/TU-ADSP/Blockchain-Logging-Framework/blob/master/src/main/resources/TemplateExample.bcql). 
 
 ## BlockchainListener
 
@@ -105,6 +105,10 @@ The BlockchainVariables are a set of key value pairs that specify the informatio
 ```java
 public class CubesetVariables implements BlockchainVariables {
 
+    final static HashSet<Variable> blockVariables = new HashSet<>();
+    final static HashSet<Variable> transactionVariables = new HashSet<>();
+    final static HashSet<Variable> logEntryVariables = new HashSet<>();
+
     @Override
     public ValueAccessor currentBlockNumberAccessor() {
         return state -> ((CubesetProgramState) state).getCurrentBlockNumber();
@@ -112,17 +116,29 @@ public class CubesetVariables implements BlockchainVariables {
 
     @Override
     public Map<String, String> getBlockVariableNamesAndTypes() {
-        return getVariableNamesAndType(HyperledgerBlockVariables.BLOCK_VARIABLES);
+        return getVariableNamesAndType(blockVariables);
     }
 
     @Override
     public Map<String, String> getTransactionVariableNamesAndTypes() {
-        return getVariableNamesAndType(HyperledgerTransactionVariables.TRANSACTION_VARIABLES);
+        return getVariableNamesAndType(transactionVariables);
     }
 
     @Override
     public Map<String, String> getLogEntryVariableNamesAndTypes() {
-        return getVariableNamesAndType(new HashSet<>());
+        return getVariableNamesAndType(logEntryVariables);
+    }
+
+    private Map<String, String> getVariableNamesAndType(Set<Variable> variables) {
+        return variables.stream().collect(Collectors.toMap(Variable::getName, Variable::getType));
+    }
+
+    public static boolean isBlockVariable(String name) {
+        return existsVariable(name, blockVariables.stream());
+    }
+
+    private static boolean existsVariable(final String name, final Stream<Variable> variables) {
+        return variables.anyMatch(variable -> variable.hasName(name));
     }
 
     @Override
@@ -135,10 +151,8 @@ public class CubesetVariables implements BlockchainVariables {
     }
 
     private static Stream<Variable> variableStream() {
-        return Stream.concat(
-            HyperledgerBlockVariables.BLOCK_VARIABLES.stream(),
-            HyperledgerTransactionVariables.TRANSACTION_VARIABLES.stream()
-        );
+        return Stream.concat(blockVariables.stream(), transactionVariables.stream());
     }
+
 }
 ```
