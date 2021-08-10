@@ -142,10 +142,10 @@ SET CONNECTION {
 };
 ```
 
-These are minimal BcQL manifests. They don't extract anything, but they contain everything that is strictly needed to run the BLF. You can verify that your manifest does not contain any syntactical or semantic errors, by running BLF in manifest verifycatin mode like this:
+These are minimal BcQL manifests. They don't extract anything, but they contain everything that is strictly needed to run the BLF. You can verify that your manifest does not contain any syntactical or semantic errors, by running BLF in manifest validation mode like this:
 
 ```
-$ java -jar blf-cmd.jar verify myManifest.bcql
+$ java -jar blf-cmd.jar validate myManifest.bcql
 ```
 
 You can also already run BLF in extraction mode on this manifest, but it won't do anything except establishing a connection to the blockchain network, which can be a very useful thing to test:
